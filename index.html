@@ -3,14 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Login & Register</title>
+  <title>UC - CCS Login</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
   <div class="container">
-    <h1>Welcome</h1>
 
+    <!-- Logos -->
+    <div class="logos">
+      <img src="uclogo.png" alt="UC Logo" class="logo" />
+      <div class="logo-divider"></div>
+      <img src="ccsmainlogo.png" alt="CCS Logo" class="logo" />
+    </div>
+
+    <!-- Header -->
+    <div class="header">
+      <h1>University of Cebu</h1>
+      <p>College of Computer Studies</p>
+    </div>
+
+    <!-- Tabs -->
     <div class="tabs">
       <button class="tab active" id="tab-login">Login</button>
       <button class="tab" id="tab-register">Register</button>
@@ -58,9 +71,10 @@
       <p class="success hidden" id="register-success">✓ Account created! You can now log in.</p>
     </form>
 
+    <p class="footer-text">© 2026 University of Cebu - CCS. All rights reserved.</p>
+
   </div>
 
-  <!-- Script at the bottom, no defer needed -->
   <script src="script.js"></script>
 </body>
 </html>

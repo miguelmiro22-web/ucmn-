@@ -6,32 +6,94 @@
 
 body {
   font-family: Arial, sans-serif;
-  background: #f0f2f5;
+  background-image: url('ucbuildings.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: 100vh;
+  padding: 20px;
+  position: relative;
 }
 
+/* Dark overlay so card is readable */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 50, 0.55);
+  z-index: 0;
+}
+
+/* Card */
 .container {
-  background: #fff;
+  background: rgba(255, 255, 255, 0.96);
   padding: 32px;
-  border-radius: 8px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  border-radius: 14px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
   width: 100%;
-  max-width: 400px;
+  max-width: 420px;
+  position: relative;
+  z-index: 1;
 }
 
-h1 {
+/* Logos */
+.logos {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.logo {
+  width: 75px;
+  height: 75px;
+  object-fit: contain;
+  image-orientation: from-image;
+}
+
+.logo-divider {
+  width: 1px;
+  height: 50px;
+  background: #ccc;
+}
+
+/* Header */
+.header {
   text-align: center;
   margin-bottom: 20px;
-  font-size: 24px;
-  color: #333;
 }
 
+.header h1 {
+  font-size: 18px;
+  color: #1a1a6e;
+  font-weight: bold;
+}
+
+.header p {
+  font-size: 13px;
+  color: #4a0080;
+  margin-top: 2px;
+}
+
+.header::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(to right, #1a1a6e, #4a0080);
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+/* Tabs */
 .tabs {
   display: flex;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
   border-bottom: 2px solid #e0e0e0;
 }
 
@@ -40,42 +102,51 @@ h1 {
   background: none;
   border: none;
   padding: 10px;
-  font-size: 15px;
+  font-size: 14px;
   cursor: pointer;
   color: #888;
   border-bottom: 2px solid transparent;
   margin-bottom: -2px;
+  transition: color 0.2s;
 }
 
 .tab.active {
-  color: #4a90e2;
-  border-bottom: 2px solid #4a90e2;
+  color: #1a1a6e;
+  border-bottom: 2px solid #1a1a6e;
   font-weight: bold;
 }
 
+.tab:hover {
+  color: #4a0080;
+}
+
+/* Form */
 .form-group {
   display: flex;
   flex-direction: column;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 label {
-  font-size: 14px;
+  font-size: 13px;
   color: #555;
-  margin-bottom: 6px;
+  margin-bottom: 5px;
+  font-weight: 600;
 }
 
 input {
   padding: 10px 12px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
   font-size: 14px;
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  color: #333;
 }
 
 input:focus {
-  border-color: #4a90e2;
+  border-color: #1a1a6e;
+  box-shadow: 0 0 0 3px rgba(26, 26, 110, 0.1);
 }
 
 input.invalid {
@@ -89,27 +160,47 @@ input.invalid {
   min-height: 16px;
 }
 
+/* Button */
 .btn {
   width: 100%;
   padding: 11px;
-  background: #4a90e2;
+  background: linear-gradient(135deg, #1a1a6e, #4a0080);
   color: white;
   border: none;
-  border-radius: 5px;
+  border-radius: 6px;
   font-size: 15px;
   cursor: pointer;
   margin-top: 4px;
+  transition: opacity 0.2s, transform 0.1s;
 }
 
 .btn:hover {
-  background: #357abd;
+  opacity: 0.9;
+  transform: translateY(-1px);
 }
 
+.btn:active {
+  transform: translateY(0);
+}
+
+/* Success */
 .success {
   color: #27ae60;
   text-align: center;
   margin-top: 12px;
-  font-size: 14px;
+  font-size: 13px;
+  background: #eafaf1;
+  border: 1px solid #a9dfbf;
+  padding: 8px;
+  border-radius: 6px;
+}
+
+/* Footer */
+.footer-text {
+  text-align: center;
+  font-size: 11px;
+  color: #aaa;
+  margin-top: 20px;
 }
 
 .hidden {
