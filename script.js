@@ -1,28 +1,20 @@
-// Tab switching
-document.getElementById('tab-login').onclick = function() {
-  document.getElementById('login-form').classList.remove('hidden');
-  document.getElementById('register-form').classList.add('hidden');
-  document.getElementById('tab-login').classList.add('active');
-  document.getElementById('tab-register').classList.remove('active');
-  clearAllErrors();
-};
+//PAGE NAVIGATION
+function showPage(page) {
+  document.getElementById('page-home').classList.add('hidden');
+  document.getElementById('page-login').classList.add('hidden');
+  document.getElementById('page-register').classList.add('hidden');
+  document.getElementById('page-' + page).classList.remove('hidden');
+  window.scrollTo(0, 0);
+}
 
-document.getElementById('tab-register').onclick = function() {
-  document.getElementById('register-form').classList.remove('hidden');
-  document.getElementById('login-form').classList.add('hidden');
-  document.getElementById('tab-register').classList.add('active');
-  document.getElementById('tab-login').classList.remove('active');
-  clearAllErrors();
-};
-
-// Login submit
+//LOGIN FORM
 document.getElementById('login-form').onsubmit = function(e) {
   e.preventDefault();
-  clearAllErrors();
+  clearErrors('login');
 
-  var email = document.getElementById('login-email').value.trim();
+  var email    = document.getElementById('login-email').value.trim();
   var password = document.getElementById('login-password').value;
-  var valid = true;
+  var valid    = true;
 
   if (!email) {
     showError('login-email', 'login-email-err', 'Email is required.');
@@ -43,19 +35,38 @@ document.getElementById('login-form').onsubmit = function(e) {
   }
 };
 
-// Register submit
+//REGISTER FORM
 document.getElementById('register-form').onsubmit = function(e) {
   e.preventDefault();
-  clearAllErrors();
+  clearErrors('register');
 
-  var name = document.getElementById('reg-name').value.trim();
-  var email = document.getElementById('reg-email').value.trim();
-  var password = document.getElementById('reg-password').value;
-  var confirm = document.getElementById('reg-confirm').value;
-  var valid = true;
+  var idNumber    = document.getElementById('reg-id').value.trim();
+  var lastname    = document.getElementById('reg-lastname').value.trim();
+  var firstname   = document.getElementById('reg-firstname').value.trim();
+  var courselevel = document.getElementById('reg-courselevel').value.trim();
+  var email       = document.getElementById('reg-email').value.trim();
+  var address     = document.getElementById('reg-address').value.trim();
+  var password    = document.getElementById('reg-password').value;
+  var confirm     = document.getElementById('reg-confirm').value;
+  var valid       = true;
 
-  if (!name) {
-    showError('reg-name', 'reg-name-err', 'Full name is required.');
+  if (!idNumber) {
+    showError('reg-id', 'reg-id-err', 'ID Number is required.');
+    valid = false;
+  }
+
+  if (!lastname) {
+    showError('reg-lastname', 'reg-lastname-err', 'Last name is required.');
+    valid = false;
+  }
+
+  if (!firstname) {
+    showError('reg-firstname', 'reg-firstname-err', 'First name is required.');
+    valid = false;
+  }
+
+  if (!courselevel) {
+    showError('reg-courselevel', 'reg-courselevel-err', 'Course level is required.');
     valid = false;
   }
 
@@ -67,16 +78,21 @@ document.getElementById('register-form').onsubmit = function(e) {
     valid = false;
   }
 
+  if (!address) {
+    showError('reg-address', 'reg-address-err', 'Address is required.');
+    valid = false;
+  }
+
   if (!password) {
     showError('reg-password', 'reg-password-err', 'Password is required.');
     valid = false;
   } else if (password.length < 8) {
-    showError('reg-password', 'reg-password-err', 'Password must be at least 8 characters.');
+    showError('reg-password', 'reg-password-err', 'At least 8 characters.');
     valid = false;
   }
 
   if (!confirm) {
-    showError('reg-confirm', 'reg-confirm-err', 'Please confirm your password.');
+    showError('reg-confirm', 'reg-confirm-err', 'Please repeat your password.');
     valid = false;
   } else if (confirm !== password) {
     showError('reg-confirm', 'reg-confirm-err', 'Passwords do not match.');
@@ -89,16 +105,23 @@ document.getElementById('register-form').onsubmit = function(e) {
   }
 };
 
-// Helpers
+//HELPERS
 function showError(inputId, errId, message) {
   document.getElementById(inputId).classList.add('invalid');
   document.getElementById(errId).textContent = message;
 }
 
-function clearAllErrors() {
-  document.querySelectorAll('input').forEach(function(i) { i.classList.remove('invalid'); });
-  document.querySelectorAll('.error').forEach(function(e) { e.textContent = ''; });
-  document.querySelectorAll('.success').forEach(function(s) { s.classList.add('hidden'); });
+function clearErrors(formType) {
+  var prefix = formType === 'login' ? '#page-login' : '#page-register';
+  document.querySelectorAll(prefix + ' input, ' + prefix + ' select').forEach(function(i) {
+    i.classList.remove('invalid');
+  });
+  document.querySelectorAll(prefix + ' .error').forEach(function(e) {
+    e.textContent = '';
+  });
+  document.querySelectorAll(prefix + ' .success').forEach(function(s) {
+    s.classList.add('hidden');
+  });
 }
 
 function isValidEmail(email) {
