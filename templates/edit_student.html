@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>CCS | Edit Student</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"/>
+</head>
+<body>
+  <nav class="admin-navbar">
+    <div class="admin-brand">College of Computer Studies Admin</div>
+    <ul class="admin-links">
+      <li><a href="/admin">Home</a></li>
+      <li><a href="/admin/students" class="active">Students</a></li>
+      <li><a href="/logout" class="logout-btn">Log out</a></li>
+    </ul>
+  </nav>
+
+  <div class="admin-body">
+    <div class="admin-card">
+      <h2 style="color:#1a1a6e;margin-bottom:20px;text-align:center;">Edit Student</h2>
+      <form action="/admin/students/edit/{{ student.id_number }}" method="POST">
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" name="lastname" value="{{ student.lastname }}" required />
+        </div>
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" name="firstname" value="{{ student.firstname }}" required />
+        </div>
+        <div class="form-group">
+          <label>Middle Name</label>
+          <input type="text" name="middlename" value="{{ student.middlename or '' }}" />
+        </div>
+        <div class="form-group">
+          <label>Course</label>
+          <select name="course" required>
+            <option value="BSIT" {% if student.course == 'BSIT' %}selected{% endif %}>BSIT</option>
+            <option value="BSCS" {% if student.course == 'BSCS' %}selected{% endif %}>BSCS</option>
+            <option value="BSEMC" {% if student.course == 'BSEMC' %}selected{% endif %}>BSEMC</option>
+            <option value="ACT" {% if student.course == 'ACT' %}selected{% endif %}>ACT</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Year Level</label>
+          <select name="course_level" required>
+            <option value="1" {% if student.course_level == 1 %}selected{% endif %}>1st Year</option>
+            <option value="2" {% if student.course_level == 2 %}selected{% endif %}>2nd Year</option>
+            <option value="3" {% if student.course_level == 3 %}selected{% endif %}>3rd Year</option>
+            <option value="4" {% if student.course_level == 4 %}selected{% endif %}>4th Year</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" name="email" value="{{ student.email }}" required />
+        </div>
+        <div class="form-group">
+          <label>Address</label>
+          <input type="text" name="address" value="{{ student.address }}" required />
+        </div>
+        <div style="display:flex;gap:10px;">
+          <button type="submit" class="btn">Save Changes</button>
+          <a href="/admin/students" class="btn" style="background:#aaa;text-decoration:none;text-align:center;">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

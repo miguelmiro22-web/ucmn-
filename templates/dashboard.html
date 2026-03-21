@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CCS | Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span>College of Computer Studies Sit-in Monitoring System</span>
+    </div>
+    <ul class="nav-links">
+      <li><span style="color:white; padding: 7px 14px;">
+        Welcome, {{ user.firstname }}!
+      </span></li>
+      <li><a href="/logout" id="nav-login-home">Logout</a></li>
+    </ul>
+  </nav>
+
+  <div class="dashboard-body">
+    <div class="dashboard-card">
+      <div class="dashboard-logos">
+        <img src="{{ url_for('static', filename='uclogo.png') }}" alt="UC Logo" class="logo" />
+        <div class="logo-divider"></div>
+        <img src="{{ url_for('static', filename='ccsmainlogo.png') }}" alt="CCS Logo" class="logo" />
+      </div>
+      <h2>Welcome, {{ user.firstname }} {{ user.lastname }}!</h2>
+      <div class="dashboard-info">
+        <p><strong>Course:</strong> {{ user.course }}</p>
+        <p><strong>Year Level:</strong> {{ user.course_level }}</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html> 
